@@ -1,0 +1,20 @@
+services:
+  davrelay:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: davrelay
+    restart: unless-stopped
+    ports:
+      - "${HOST_PORT:-5244}:5244"
+    environment:
+      WEBDAV_LISTEN: "${WEBDAV_LISTEN}"
+      WEBDAV_ROOT: "${WEBDAV_ROOT}"
+      WEBDAV_MOUNT: "${WEBDAV_MOUNT}"
+      WEBDAV_USER: "${WEBDAV_USER}"
+      WEBDAV_PASS: "${WEBDAV_PASS}"
+      WEBDAV_ENABLE_DELETE: "${WEBDAV_ENABLE_DELETE}"
+      WEBDAV_READ_TIMEOUT: "${WEBDAV_READ_TIMEOUT}"
+      WEBDAV_WRITE_TIMEOUT: "${WEBDAV_WRITE_TIMEOUT}"
+    volumes:
+      - "${HOST_MEDIA_DIR}:${WEBDAV_ROOT}:${HOST_MEDIA_ACCESS_MODE:-ro}"

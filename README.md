@@ -100,3 +100,62 @@ go run ./cmd/webdav-proxy
 ```bash
 go test ./...
 ```
+
+## Docker Compose 部署（Linux 服务器）
+
+### 1. 前置条件
+- 服务器已安装 Docker 和 Docker Compose（`docker compose` 或 `docker-compose`）
+
+### 2. 通过 `.env` 配置参数（不在 compose 里硬编码）
+先复制模板：
+```bash
+cp .env.example .env
+```
+
+然后编辑 `.env`，至少修改以下字段：
+- `WEBDAV_USER`
+- `WEBDAV_PASS`
+- `HOST_MEDIA_DIR`（服务器真实媒体目录）
+
+常用字段说明：
+- `HOST_PORT`：映射到宿主机的端口（默认 `5244`）
+- `HOST_MEDIA_ACCESS_MODE`：`ro` 或 `rw`
+- `WEBDAV_ROOT`：容器内目录（默认 `/data`，通常不改）
+- `WEBDAV_ENABLE_DELETE`：是否允许 DELETE（默认 `false`）
+
+如果要启用删除，建议同时设置：
+1. `WEBDAV_ENABLE_DELETE=true`
+2. `HOST_MEDIA_ACCESS_MODE=rw`
+
+### 3. 启动
+```bash
+docker compose up -d --build
+```
+如果服务器只支持旧命令，请用：
+```bash
+docker-compose up -d --build
+```
+
+### 4. 查看日志
+```bash
+docker compose logs -f davrelay
+```
+或：
+```bash
+docker-compose logs -f davrelay
+```
+
+### 5. 停止
+```bash
+docker compose down
+```
+或：
+```bash
+docker-compose down
+```
+
+### 6. 联通性验证
+```bash
+curl -i -u admin:change-me -X PROPFIND -H 'Depth: 1' http://127.0.0.1:5244/dav/
+```
+预期：`207 Multi-Status`。
