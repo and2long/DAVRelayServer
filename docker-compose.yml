@@ -8,7 +8,6 @@ services:
     ports:
       - "${HOST_PORT:-5244}:5244"
     environment:
-      WEBDAV_LISTEN: "${WEBDAV_LISTEN}"
       WEBDAV_ROOT: "${WEBDAV_ROOT}"
       WEBDAV_MOUNT: "${WEBDAV_MOUNT}"
       WEBDAV_USER: "${WEBDAV_USER}"
